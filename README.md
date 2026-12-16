@@ -45,6 +45,7 @@ python3 scripts/install_gemini_cli_extension.py --uninstall
 
 ## 4. Network & Data-Handling Disclosure (`21-CF10-ENGINE-HUB-DATA-DISCLOSURE-AND-GIT-INSTALL-GUIDE.md`)
 
+- **Privacy Notice:** https://coreforge10.com/privacy/
 - **100% Local Processing:** Zero source files, prompts, filenames, HTML pages, CSV/SQL rows, screenshots, OCR text, or local telemetry ever leave your machine during `cf10-mcp` or `cf10 run-batch` execution.
 - **Public Binary Installer:** `curl -fsSL https://codeforge-cf10-hub.albatross-weather-storm-catalog.workers.dev/install.sh | sh`
 - **License Endpoints (`2` total):**
