@@ -1,0 +1,8 @@
+description = "Extract deduplicated, spam-filtered contact leads from dirty HTML/docs (>= 15 pages, max_summary_tokens=450) to a JSONL sink via CoreForge 10."
+prompt = """
+Extract clean contact records using `coreforge-cf10` `cf10_multicore_batch` (`adapter: "document_chunk_extract"`):
+- Pass the source directory or `.json`/`.jsonl` input file via `shared_config.root_dir` or `shared_config.input_path` with `max_summary_tokens: 450` (omit inline `items`).
+- For fewer than 15 pages on Gemini CLI, read cleaned pages or use a direct script unless deduplication/spam filtering sink output is explicitly requested.
+- Always write complete output to `output_sink_path` (`.jsonl`) and verify the sink path and row count.
+- Source & sink target: {{args}}
+"""

@@ -1,0 +1,7 @@
+description = "Import any CSV/JSON/JSONL table into local SQLite or pack <100KB Cloudflare D1 INSERT/UPSERT SQL batches via CoreForge 10 d1_sql_pack."
+prompt = """
+Process the target CSV/JSON/JSONL dataset using `coreforge-cf10` `cf10_multicore_batch` (`adapter: "d1_sql_pack"`):
+- Set `shared_config.input_path`, `table`, `normalize_contacts: false` (unless normalizing US contact leads), `pack_chunk_rows: 100`, and `max_summary_tokens: 500` (omit inline `items`).
+- Set `output_sink_path` to a `.sqlite` path (`conflict_mode: "replace"`) for direct local SQLite loading, or to a `.jsonl` path (`conflict_mode: "upsert"`, `conflict_target: [...]`) for `< 100 KB` D1 SQL batches.
+- Source & destination: {{args}}
+"""

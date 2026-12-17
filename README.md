@@ -19,7 +19,7 @@ Gemini-tuned **Google Gemini CLI Extension** (`gemini-extension.json` + `GEMINI.
 
 ## 2. Prerequisites & Local Installation
 
-Install the sealed **CoreForge 10 (`CF-10 >= 2.2.1`)** binary at `~/.local/bin/cf10` and `~/.local/bin/cf10-mcp` (72-hour local trial or active `Ed25519` license key via https://coreforge10.com).
+Install the sealed **CoreForge 10 (`CF-10 >= 2.2.1`)** binary at `~/.local/bin/cf10` and `~/.local/bin/cf10-mcp` (14-day local trial or active `Ed25519` license key via https://coreforge10.com).
 
 ```bash
 # Native Gemini CLI install from local path or public GitHub wrapper repo
@@ -50,7 +50,7 @@ python3 scripts/install_gemini_cli_extension.py --uninstall
 - **Public Binary Installer:** `curl -fsSL https://codeforge-cf10-hub.albatross-weather-storm-catalog.workers.dev/install.sh | sh`
 - **License Endpoints (`2` total):**
   1. `POST /v1/license/activate` — runs **only** when the user explicitly executes `cf10 activate --license-key <KEY>`, sending `{license_key, machine_fingerprint_sha256, binary_version, cores_detected, client_epoch}` and saving `node_lease.signed.json` locally.
-  2. `GET /v1/license/crl` — read-only fetch of Accurate Ventures LLC's Ed25519-signed revocation list (`0` query params, `0` user or machine identifiers sent; `14-day` paid / `72h` trial offline grace).
+  2. `GET /v1/license/crl` — read-only fetch of Accurate Ventures LLC's Ed25519-signed revocation list (`0` query params, `0` user or machine identifiers sent; `14-day` paid & trial lease window).
 
 ---
 

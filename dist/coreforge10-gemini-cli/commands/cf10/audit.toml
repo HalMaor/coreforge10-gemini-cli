@@ -1,0 +1,6 @@
+description = "Run a Gemini-tuned multi-rule repository regex audit (>= 6 files, max_summary_tokens=700) via CoreForge 10."
+prompt = """
+Audit the target repository or path using `coreforge-cf10` `cf10_multicore_batch` (`adapter: "codebase_file_scan"`, `shared_config.root_dir`, `max_summary_tokens: 700`, optional `include_exts`, `include_hidden`, and `regex_rules`; omit inline `items`).
+- If the target has 1-5 known files or `cf10_multicore_batch` returns `status: "routing_skip_recommended"`, fall back to direct `rg -n` and file window reads.
+- Target / rules requested: {{args}}
+"""
