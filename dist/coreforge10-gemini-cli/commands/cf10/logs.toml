@@ -1,7 +1,0 @@
-description = "Audit structured JSONL/NDJSON/CSV server logs or webhook events for missing fields, numeric SLA breaches, and error regexes via CoreForge 10 partner_compute."
-prompt = """
-Audit the target log or event file using `coreforge-cf10` `cf10_multicore_batch` (`adapter: "partner_compute"`):
-- Pass the `.jsonl`, `.ndjson`, `.csv`, or `.json` file via `shared_config.input_path` with `required_fields`, `numeric_thresholds`, `regex_rules`, and `max_summary_tokens: 600` (omit inline `items`).
-- Write full scored output to `output_sink_path` (`.jsonl`) so every anomaly (`score < 100` or non-empty breaches/missing fields) is preserved on disk.
-- Target & SLA rules: {{args}}
-"""
