@@ -1,7 +1,7 @@
-description = "Audit structured JSONL/NDJSON/CSV server logs or webhook events for missing fields, numeric SLA breaches, and error regexes via CoreForge 10 partner_compute."
+description = "Stream-filter & group large/nested-JSON/CSV server logs in O(1) memory (large_file_reduce) or run multi-field SLA scoring (partner_compute) via CoreForge 10 v3.1."
 prompt = """
-Audit the target log or event file using `coreforge-cf10` `cf10_multicore_batch` (`adapter: "partner_compute"`):
-- Pass the `.jsonl`, `.ndjson`, `.csv`, or `.json` file via `shared_config.input_path` with `required_fields`, `numeric_thresholds`, `regex_rules`, and `max_summary_tokens: 600` (omit inline `items`).
-- Write full scored output to `output_sink_path` (`.jsonl`) so every anomaly (`score < 100` or non-empty breaches/missing fields) is preserved on disk.
-- Target & SLA rules: {{args}}
+Analyze the target log or event file using `coreforge-cf10` `cf10_multicore_batch`:
+- For large (5MB+) or nested-JSON/CSV log filtering, aggregation, and top-group rollups: use `adapter: "large_file_reduce"` with `shared_config.input_path`, `filter` (supports nested dotted keys like `http.meta.rt_ms`), `group_by`, `sum_field`, `emit: "lines" | "rows"`, and a distinct `output_sink_path`.
+- For multi-field required-key + numeric-threshold + regex SLA scoring: use `adapter: "partner_compute"` with `shared_config.input_path`, `required_fields`, `numeric_thresholds`, `regex_rules`, and `output_sink_path`.
+- Target & filter/SLA rules: {{args}}
 """

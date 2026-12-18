@@ -1,8 +1,8 @@
-description = "Check CoreForge 10 engine status, BinarySeal integrity, Tri-Pool CPU/GPU topology, and license/trial state."
+description = "Check CoreForge 10 v3.1 engine status, BinarySeal integrity, Tri-Pool CPU/GPU topology, and 14-day trial / license state."
 prompt = """
 Call the `cf10_multicore_status` MCP tool from `coreforge-cf10` and summarize:
-1. Engine version (`>= 2.2.1`) and `BinarySeal` integrity status.
+1. Engine version (`>= 3.1.0` recommended; `>= 2.2.1` supported) and `BinarySeal` integrity status.
 2. Active `data`, `publishing`, and `gpu` hardware pools and backends.
-3. License or 14-day trial status.
+3. License or 14-day full-GPU trial status.
 {{args}}
 """

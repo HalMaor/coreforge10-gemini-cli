@@ -27,12 +27,13 @@ BUNDLE_REL_PATHS = (
     "README.md",
     "skills/coreforge-cf10/SKILL.md",
     "commands/cf10/status.toml",
+    "commands/cf10/docs.toml",
     "commands/cf10/audit.toml",
     "commands/cf10/extract.toml",
     "commands/cf10/logs.toml",
     "commands/cf10/csv_sql.toml",
 )
-COMMAND_NAMES = ("status.toml", "audit.toml", "extract.toml", "logs.toml", "csv_sql.toml")
+COMMAND_NAMES = ("status.toml", "docs.toml", "audit.toml", "extract.toml", "logs.toml", "csv_sql.toml")
 
 
 def _sha256_bytes(data: bytes) -> str:
@@ -106,7 +107,7 @@ def install_extension(
 ) -> dict[str, Any]:
     target_dir = home / ".gemini" / "extensions" / extension_dir_name
     bdir = (bin_dir or (home / ".local" / "bin")).expanduser().resolve()
-    mcp_bin = bdir / "cf10-mcp"
+    mcp_bin = (bdir / "cf10-agent") if (bdir / "cf10-agent").exists() else (bdir / "cf10-mcp")
     files_copied: list[dict[str, str]] = []
 
     for rel in BUNDLE_REL_PATHS:
@@ -206,13 +207,18 @@ def check_extension(*, home: Path, extension_dir_name: str, bin_dir: Path | None
         manifest = json.loads((target_dir / "gemini-extension.json").read_text(encoding="utf-8"))
         manifest_ok = (
             manifest.get("name") == "coreforge-cf10"
-            and manifest.get("version") == "2.2.1"
+            and manifest.get("version") == "0.4.1"
             and manifest.get("contextFileName") == "GEMINI.md"
         )
         srv = (manifest.get("mcpServers") or {}).get("coreforge-cf10") or {}
-        mcp_ok = (srv.get("env") or {}).get("CF10_AGENT_CLIENT") == "gemini-cli" and "trust" not in srv
+        mcp_ok = (
+            (srv.get("env") or {}).get("CF10_AGENT_CLIENT") == "gemini-cli"
+            and "trust" not in srv
+            and "CF10_CANONICAL_BIN" in " ".join(str(a) for a in (srv.get("args") or []))
+        )
     bdir = (bin_dir or (home / ".local" / "bin")).expanduser().resolve()
-    mcp_bin = Path(os.environ.get("CF10_MCP_BIN") or (bdir / "cf10-mcp"))
+    default_bin = (bdir / "cf10-agent") if (bdir / "cf10-agent").exists() else (bdir / "cf10-mcp")
+    mcp_bin = Path(os.environ.get("CF10_MCP_BIN") or default_bin)
     return {
         "ok": (len(missing) == 0) and manifest_ok and mcp_ok,
         "extension_dir": str(target_dir),
