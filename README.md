@@ -1,4 +1,4 @@
-# CoreForge 10 (`CF-10`) — Google Gemini CLI Extension (`v0.5.2`)
+# CoreForge 10 (`CF-10`) — Google Gemini CLI Extension (`v0.5.3`)
 
 ## Get your first result
 
@@ -28,7 +28,7 @@ The local onboarding bridge uses Node.js 18 or later.
 
 Gemini-tuned **Google Gemini CLI Extension** (`gemini-extension.json` + `GEMINI.md` context rule + `skills/coreforge-cf10/SKILL.md` + `/cf10:*` custom `.toml` slash commands) driving your locally installed **CoreForge 10 (`CF-10 >= 3.1.3`, backwards-compatible with `>= 2.2.1`)** sealed engine (`CF10_AGENT_CLIENT=gemini-cli`).
 
-- **Extension Version / Engine Target:** `v0.5.2` · Tuned for `CoreForge 10 v3.1.3` (`cf10-agent` 2-tool compact surface + automatic zero-restart `CF10_CANONICAL_BIN` live engine hot-reload; automatic `cf10-mcp` fallback)
+- **Extension Version / Engine Target:** `v0.5.3` · Tuned for `CoreForge 10 v3.1.3` (`cf10-agent` 2-tool compact surface + automatic zero-restart `CF10_CANONICAL_BIN` live engine hot-reload; automatic `cf10-mcp` fallback)
 - **Desktop platforms** — macOS on Apple Silicon, Linux x86-64 and Windows x64 through the Microsoft Store. Check [compatibility and requirements](https://coreforge10.com/#compatibility).
 - **Contract:** `accurate-ventures.cf10-plugin-contract.v1`
 - **Public Signed Claims Ledgers:**

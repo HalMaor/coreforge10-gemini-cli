@@ -210,7 +210,7 @@ def check_extension(*, home: Path, extension_dir_name: str, bin_dir: Path | None
         manifest = json.loads((target_dir / "gemini-extension.json").read_text(encoding="utf-8"))
         manifest_ok = (
             manifest.get("name") == "coreforge-cf10"
-            and manifest.get("version") in ("0.5.2", "0.5.1", "0.5.0", "0.4.1")
+            and manifest.get("version") in ("0.5.3", "0.5.2", "0.5.1", "0.5.0", "0.4.1")
             and manifest.get("contextFileName") == "GEMINI.md"
         )
         srv = (manifest.get("mcpServers") or {}).get("coreforge-cf10") or {}
