@@ -1,0 +1,4 @@
+description = "Run a CoreForge 10 GPU / 3D-indexed spatial distance join over local point and anchor files"
+prompt = """
+Run `cf10_multicore_batch` once with `gpu_spatial_matrix` using the user's point file, anchor file, and radius (`{{args}}`), writing matches and per-anchor totals to fresh output files in the working directory (never overwrite inputs). Verify complete row counts and report the top anchor totals and output sink paths.
+"""

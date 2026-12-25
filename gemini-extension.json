@@ -1,7 +1,7 @@
 {
   "name": "coreforge-cf10",
-  "version": "0.5.4",
-  "description": "Local multi-core CPU SIMD + GPU batch engine for PDFs, scanned docs/OCR, Word/Excel extraction, giant nested-JSON/CSV log reduction, saved HTML/contact ETL, local SQLite/D1 packing, multi-rule repo audits, and spatial joins.",
+  "version": "0.6.0-rc.1",
+  "description": "Local multi-core CPU SIMD + GPU desktop compute engine for large streaming NDJSON/CSV/log reduction, GPU spatial & vector matrix joins, saved HTML/contact & RAG ETL, SQLite/D1 compilation, multi-rule repo/AST audits, and supporting document/OCR folders.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "coreforge-cf10": {
@@ -10,7 +10,8 @@
         "${extensionPath}/server/cf10-mcp-bridge.js"
       ],
       "env": {
-        "CF10_AGENT_CLIENT": "gemini-cli"
+        "CF10_AGENT_CLIENT": "gemini-cli",
+        "CF10_MCP_INSTRUCTIONS": "short"
       }
     }
   }

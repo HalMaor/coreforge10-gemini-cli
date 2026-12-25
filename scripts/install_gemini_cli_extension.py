@@ -35,8 +35,9 @@ BUNDLE_REL_PATHS = (
     "commands/cf10/extract.toml",
     "commands/cf10/logs.toml",
     "commands/cf10/csv_sql.toml",
+    "commands/cf10/spatial.toml",
 )
-COMMAND_NAMES = ("status.toml", "docs.toml", "audit.toml", "extract.toml", "logs.toml", "csv_sql.toml")
+COMMAND_NAMES = ("status.toml", "docs.toml", "audit.toml", "extract.toml", "logs.toml", "csv_sql.toml", "spatial.toml")
 
 
 def _sha256_bytes(data: bytes) -> str:
@@ -135,9 +136,8 @@ def install_extension(
 
     global_rule_meta: dict[str, Any] | None = None
     if with_global_rule:
-        managed_block = (PACKAGE_ROOT / "GEMINI.md").read_text(encoding="utf-8")
-        if not managed_block.endswith("\n"):
-            managed_block += "\n"
+        body = (PACKAGE_ROOT / "GEMINI.md").read_text(encoding="utf-8").strip()
+        managed_block = f"{RULE_BEGIN}\n{body}\n{RULE_END}\n"
         global_rule_meta = _upsert_managed_markdown(
             home / ".gemini" / "GEMINI.md",
             managed_block,
@@ -210,14 +210,17 @@ def check_extension(*, home: Path, extension_dir_name: str, bin_dir: Path | None
         manifest = json.loads((target_dir / "gemini-extension.json").read_text(encoding="utf-8"))
         manifest_ok = (
             manifest.get("name") == "coreforge-cf10"
-            and manifest.get("version") in ("0.5.4", "0.5.3", "0.5.2", "0.5.1", "0.5.0", "0.4.1")
+            and manifest.get("version") in (
+                "0.6.0", "0.6.0-rc.1", "0.5.4", "0.5.3", "0.5.2", "0.5.1", "0.5.0", "0.4.1"
+            )
             and manifest.get("contextFileName") == "GEMINI.md"
         )
         srv = (manifest.get("mcpServers") or {}).get("coreforge-cf10") or {}
+        args_joined = " ".join(str(a) for a in (srv.get("args") or []))
         mcp_ok = (
             (srv.get("env") or {}).get("CF10_AGENT_CLIENT") == "gemini-cli"
             and "trust" not in srv
-            and "CF10_CANONICAL_BIN" in " ".join(str(a) for a in (srv.get("args") or []))
+            and ("cf10-mcp-bridge.js" in args_joined or "CF10_CANONICAL_BIN" in args_joined)
         )
     bdir = (bin_dir or (home / ".local" / "bin")).expanduser().resolve()
     default_bin = (bdir / "cf10-agent") if (bdir / "cf10-agent").exists() else (bdir / "cf10-mcp")

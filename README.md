@@ -1,8 +1,10 @@
-# CoreForge 10 (`CF-10`) — Google Gemini CLI Extension (`v0.5.4`)
+# CoreForge 10 (`CF-10`) — Google Gemini CLI Extension (`v0.6.0-rc.1`)
+
+> **Multi-assistant workstations:** Use the dedicated sovereign plugin for each AI assistant on your computer via the [CoreForge 10 Umbrella Plugin Catalog](https://github.com/HalMaor/coreforge10-plugins). *(Desktop CoreForge 10 on macOS, Linux, and Windows is completely separate from the mobile iOS/Android scanner app `CoreForge 10 Light`.)*
 
 ## Get your first result
 
-The free connector needs the CoreForge 10 engine on the computer that runs the job. A new user can try it free for 14 days without a payment card.
+The free connector needs the CoreForge 10 desktop engine on the computer that runs the job. A new user can try it free for 14 days without a payment card.
 
 **Using an assistant?** Once the connector is enabled, ask it this.
 
@@ -22,13 +24,13 @@ After a successful install, use the setup window if it opened. Otherwise run `"$
 
 > Use cf10_multicore_batch with large_file_reduce on 8,192 synthetic JSONL records, IDs 0 through 8,191. Give every record 640 padding characters. Set status to 503 for IDs divisible by 64 and 200 for the rest. Filter for 503 into a fresh temporary output file. Verify exactly 128 matching IDs, from 0 to 8,128 in steps of 64.
 
-Only count a verified output from the requested tool. If a reply is lost, inspect the output before trying again. See [the workload guide](AGENTS-GUIDE.md) for examples and limits.
+Only count a verified output from the requested tool. If a reply is lost, inspect the output before trying again. See [the desktop compute workload guide](AGENTS-GUIDE.md) for direct 1-step recipes and thresholds.
 
 The local onboarding bridge uses Node.js 18 or later.
 
-Gemini-tuned **Google Gemini CLI Extension** (`gemini-extension.json` + `GEMINI.md` context rule + `skills/coreforge-cf10/SKILL.md` + `/cf10:*` custom `.toml` slash commands) driving your locally installed **CoreForge 10 (`CF-10 >= 3.1.3`, backwards-compatible with `>= 2.2.1`)** sealed engine (`CF10_AGENT_CLIENT=gemini-cli`).
+Gemini-tuned **Google Gemini CLI Extension** (`gemini-extension.json` + `GEMINI.md` context rule + `skills/coreforge-cf10/SKILL.md` + `/cf10:*` custom `.toml` slash commands) driving your locally installed **CoreForge 10 (`CF-10 >= 3.1.6 / 3.2.0`, backwards-compatible with `>= 2.2.1`)** sealed desktop compute engine (`CF10_AGENT_CLIENT=gemini-cli`, `CF10_MCP_INSTRUCTIONS=short`).
 
-- **Extension Version / Engine Target:** `v0.5.4` · Tuned for `CoreForge 10 v3.1.3` (`cf10-agent` 2-tool compact surface + automatic zero-restart `CF10_CANONICAL_BIN` live engine hot-reload; automatic `cf10-mcp` fallback)
+- **Extension Version / Engine Target:** `v0.6.0-rc.1` · Tuned for `CoreForge 10 v3.1.6 / v3.2.0` (`cf10-agent` 2-tool compact surface + embedded 1-step JSON call templates + zero-restart `CF10_CANONICAL_BIN` live engine hot-reload + passive foreign-host mute)
 - **Desktop platforms** — macOS on Apple Silicon, Linux x86-64 and Windows x64 through the Microsoft Store. Check [compatibility and requirements](https://coreforge10.com/#compatibility).
 - **Contract:** `accurate-ventures.cf10-plugin-contract.v1`
 - **Public Signed Claims Ledgers:**
@@ -37,12 +39,12 @@ Gemini-tuned **Google Gemini CLI Extension** (`gemini-extension.json` + `GEMINI.
 
 ---
 
-## 1. Gemini CLI `v0.4.1` Tuning Over the Constant `CF-10 v3.1` Engine
+## 1. Gemini CLI `v0.6.0` Desktop-Compute-First Architecture
 
-1. **54% Smaller Eager-Standing Footprint (`395` Total Standing Tokens = `196` `cf10-agent` 2-Tool Schema + `199`-Token `GEMINI.md`, Down From `611`):** Replaces the 7-tool `412`-token benchmark schema with the compact 2-tool `cf10-agent` surface (`cf10_multicore_status`, `cf10_multicore_batch`) and `50–135`-token compact wire replies (`OK`, `SINK`, `AGG`, `GRP`, `RECEIPT`).
-2. **Zero-Restart Live Engine Hot-Reload (`CF10_CANONICAL_BIN`):** Exports `CF10_CANONICAL_BIN="$HOME/.local/bin/cf10"` so upgrading the local engine via `install.sh` automatically `os.execv` hot-reloads resident Gemini CLI MCP daemons in-place on the next tool call with zero CLI restart and zero dropped requests.
-3. **In-Process Multimodal Document & Nested-Log Routing (`structured_doc_extract` + `large_file_reduce`):** Routes multi-file / `>= 8`-page PDFs, scanned raster PDFs (local Apple Vision OCR, zero cloud calls), `.docx`, and `.xlsx` (`structured_doc_extract` with fail-closed invoice reconciliation) plus `>= 5 MB` nested-JSON/CSV logs (`large_file_reduce` with dotted keys and inline `<= 10`-group `GRP` rollups), while keeping `1–5` known file edits, `rg -n`, and existing scripts native.
-4. **Authoritative Local Handoff & 6 Bundled Slash Commands (`commands/cf10/*.toml`):** Prevents redundant raw-image/PDF double-reads after `OK` extraction and ships `/cf10:status`, `/cf10:docs <dir>`, `/cf10:logs <file>`, `/cf10:audit <target>`, `/cf10:extract <source>`, and `/cf10:csv_sql <table>`.
+1. **Desktop-Compute-First Routing (`<= 165`-Token `GEMINI.md` + `CF10_MCP_INSTRUCTIONS=short`):** Prioritizes local hardware GPU & 3D-indexed spatial/vector matrix joins (`gpu_spatial_matrix`), `10+` saved HTML contact/lead ETL & Markdown RAG corpora (`document_chunk_extract`), `50 MB+` or partitioned multi-file log/NDJSON/CSV reduction (`large_file_reduce`, exact big-int/decimal group sums), CSV/JSON to SQLite & `< 100 KB` D1 SQL (`d1_sql_pack`), and `50+` file multi-rule regex occurrence / Python-AST / secret audits (`codebase_file_scan`) — while keeping `1–5` file edits, known-symbol `rg -n`, and quick `< 25 MB` shell scripts direct.
+2. **Embedded 1-Step Tool Recipes (`BATCH_RECIPES_DESC`):** Embeds direct 1-line JSON templates inside `cf10_multicore_batch`'s tool description, eliminating exploratory `describe` round-trips.
+3. **Sovereign Host Isolation (`isForeignHost` Passive Zero-Tool Mute):** Installs exclusively into `~/.gemini/extensions/coreforge-cf10` and passively returns `{ tools: [] }` if imported by a non-Gemini-CLI MCP host (`Claude`, `Codex`, `Grok`, `Cursor`, or `Antigravity`), preventing duplicate tool collisions on multi-agent workstations.
+4. **Zero-Restart Live Engine Hot-Reload & 7 Bundled Slash Commands (`commands/cf10/*.toml`):** Exports `CF10_CANONICAL_BIN="$HOME/.local/bin/cf10"` for zero-restart engine hot-reload and ships `/cf10:status`, `/cf10:spatial <pts_anc_radius>`, `/cf10:logs <file>`, `/cf10:extract <source>`, `/cf10:csv_sql <table>`, `/cf10:audit <target>`, and `/cf10:docs <dir>`.
 
 ---
 
