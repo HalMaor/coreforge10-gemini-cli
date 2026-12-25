@@ -211,7 +211,7 @@ def check_extension(*, home: Path, extension_dir_name: str, bin_dir: Path | None
         manifest_ok = (
             manifest.get("name") == "coreforge-cf10"
             and manifest.get("version") in (
-                "0.6.0", "0.6.0-rc.1", "0.5.4", "0.5.3", "0.5.2", "0.5.1", "0.5.0", "0.4.1"
+                "0.6.0", "0.6.0-rc.2", "0.6.0-rc.1", "0.5.4", "0.5.3", "0.5.2", "0.5.1", "0.5.0", "0.4.1"
             )
             and manifest.get("contextFileName") == "GEMINI.md"
         )
